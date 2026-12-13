@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabela teklif formu (örnek)</title>
+<style>
+  body{margin:0;padding:24px;background:#f4eee4;color:#1c1816;font-family:"Segoe UI",system-ui,sans-serif;max-width:480px;margin:auto}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input,select,button{width:100%;box-sizing:border-box;font:inherit;padding:14px;border-radius:12px;border:1px solid #cfc5b6}
+  button{margin-top:20px;background:#1c1816;color:#f4eee4;font-weight:700;border:0}
+</style>
+</head>
+<body>
+<h2>Tabela teklif formu</h2>
+<p>Örnek form: yazdıklarınız hiçbir yere kaydedilmez. Düğmeye basınca WhatsApp hazır mesajla açılır; göndermek sizin elinizdedir.</p>
+<form id="f">
+  <label>İşletme adı</label><input id="ad" placeholder="Duru Kıvrım" required>
+  <label>Cephe genişliği (yaklaşık, m)</label><input id="en" inputmode="decimal" placeholder="4" required>
+  <label>Tabela yüksekliği (yaklaşık, m)</label><input id="boy" inputmode="decimal" placeholder="0,9" required>
+  <label>Tarz</label><select id="tarz"><option>Sade, ışıklı</option><option>Sade, ışıksız</option><option>Kararsızım, öneri isterim</option></select>
+  <button>WhatsApp'ta aç</button>
+  <p>Cephe fotoğrafını WhatsApp mesajına ekleyin.</p>
+</form>
+<script>
+  const NUMARA = ""; // kurulumda işletmenin numarası yazılır
+  function mesaj(ad, en, boy, tarz) {
+    return `Merhaba, ${ad} için tabela teklifi istiyorum.\nCephe: ${en} m × ${boy} m\nTarz: ${tarz.toLocaleLowerCase("tr")}\nCephe fotoğrafını ekliyorum.`;
+  }
+  document.getElementById("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    location.href = `https://wa.me/${NUMARA}?text=${encodeURIComponent(mesaj(v("ad"), v("en"), v("boy"), v("tarz")))}`;
+  });
+</script>
+</body>
+</html>
